@@ -2,7 +2,7 @@
 
 The map of Indonesia's administrative areas.
 
-[![screenshot](app/opengraph-image.png)](https://idnarea.fityan.tech)
+[![screenshot](app/opengraph-image.png)](https://idnarea.fityan.dev)
 
 ## Data Source
 
