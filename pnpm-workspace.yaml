@@ -1,10 +1,23 @@
 packages:
-  - '.'
+  - "."
 allowBuilds:
   esbuild: true
   msw: true
   sharp: true
   workerd: true
+minimumReleaseAgeExclude:
+  - "@next/env"
+  - "@next/swc-darwin-arm64"
+  - "@next/swc-darwin-x64"
+  - "@next/swc-linux-arm64-gnu"
+  - "@next/swc-linux-arm64-musl"
+  - "@next/swc-linux-x64-gnu"
+  - "@next/swc-linux-x64-musl"
+  - "@next/swc-win32-arm64-msvc"
+  - "@next/swc-win32-x64-msvc"
+  - "lucide-react"
+  - "next"
+  - "react-resizable-panels"
 supportedArchitectures:
   os:
     - linux
@@ -14,9 +27,4 @@ supportedArchitectures:
     - x64
     - arm64
 overrides:
-  undici@<8: '>=7.29.1 <8'
-  vite@<9: '>=8.0.16 <9'
-  nanoid@<4: '>=3.3.17 <4'
-  sharp@<1: '>=0.35.5 <1'
-  source-map-js@<1.2.2: '>=1.2.2 <2'
-  postcss@<8.5.23: '>=8.5.23 <9'
+  vite@<9: ">=8.2.4 <9"

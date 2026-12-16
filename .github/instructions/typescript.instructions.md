@@ -1,4 +1,5 @@
 ---
+
 description: "TypeScript & React coding guidelines"
 applyTo: "**/*.ts,**/*.tsx"
 ---
