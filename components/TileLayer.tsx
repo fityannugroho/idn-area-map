@@ -1,38 +1,28 @@
 import '@maplibre/maplibre-gl-leaflet'
 import L from 'leaflet'
 import { useTheme } from 'next-themes'
-import { useEffect, useRef } from 'react'
+import { useEffect } from 'react'
 import { useMap } from 'react-leaflet'
 
 export default function TileLayer() {
   const map = useMap()
   const { resolvedTheme } = useTheme()
-  const glRef = useRef<L.MaplibreGL | null>(null)
-
-  // Lazy initialization to avoid creating MaplibreGL instance on every render
-  if (!glRef.current) {
-    glRef.current = L.maplibreGL({
-      style: `/map-styles/${resolvedTheme}.json`,
-    })
-  }
 
   useEffect(() => {
-    if (!glRef.current) return
+    if (resolvedTheme !== 'light' && resolvedTheme !== 'dark') return
 
-    const maplibreMap = glRef.current.getMaplibreMap()
+    const layer = L.maplibreGL({
+      style: `/map-styles/${resolvedTheme}.json`,
+    })
 
-    if (!maplibreMap) {
-      glRef.current.addTo(map)
+    layer.addTo(map)
+    map.attributionControl.setPrefix(
+      '<a href="https://leafletjs.com">Leaflet</a>',
+    )
 
-      map.attributionControl.setPrefix(
-        '<a href="https://leafletjs.com">Leaflet</a>',
-      )
-
-      return
+    return () => {
+      layer.remove()
     }
-
-    // Update the style when the theme changes
-    maplibreMap.setStyle(`/map-styles/${resolvedTheme}.json`)
   }, [map, resolvedTheme])
 
   return null
